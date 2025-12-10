@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de tarefa</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+        }
+
+        main {
+            margin-top: 180px;
+            text-align: center;
+        }
+
+        .gerenciador {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0px 2px 10px rgba(0,0,0,.2);
+            padding: 20px;
+            border-radius: 10px;
+            align-items: center;
+        }
+
+        #area-input input {
+            width: 200px;
+            height: 30px;
+            border-radius: 6px;
+            border: 2px solid rgba(0,0,0,.2);
+            font-size: 16px;
+        }
+
+        #area-input button {
+            width: 100px;
+            height: 30px;
+            border-radius: 6px;
+            border: none;
+            transition:  0.3s;
+        }
+
+        #area-input button:hover{
+            background-color: rgb(217, 217, 217);
+        }
+
+        .tarefa-box {
+            background-color: rgb(214, 214, 214);
+            color: white;
+            width: 400px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        ul {
+            margin-top: 20px;
+            list-style: none;
+        }
+
+        li {
+            background: #333;
+            padding: 10px;
+            margin: 10px;
+            display: flex;
+            justify-content:  space-between;
+            border-radius: 8px;
+            transition:  0.3s;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        li:hover {
+            background: #4d4d4d;
+            transform: scale(1.05);
+            transition: 0.3s ease-in-out;
+            cursor: pointer;
+        }
+
+        li span {
+            cursor: pointer;
+        }
+
+        li .remover {
+            color: rgb(255, 87, 87);
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+    </style>
+
+</head>
+<body>
+
+    <main>
+
+        <div class="gerenciador">
+
+            <h1>Gerenciaador de tarefas</h1>
+
+            <div id="area-input">
+
+                <input type="text" placeholder="Adicione algo..."id="input">
+                <button id="botao">Adicionar</button>
+                
+            </div>
+
+            <div class="tarefa-box">
+
+                <ul id="listarefas"></ul>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        let tarefas = [];
+
+        let input = document.getElementById("input");
+        let botao = document.getElementById("botao");
+        let lista = document.getElementById("listarefas");
+
+        function atualizarLista(){
+            lista.innerHTML = "";
+
+            tarefas.forEach((tarefa, index) => {
+                let li = document.createElement("li");
+                
+                let spanTxt = document.createElement("span")
+                spanTxt.textContent = tarefa
+
+                spanRemov = document.createElement("span");
+                spanRemov.textContent = "X"
+                
+                spanRemov.classList.add("remover");
+
+                spanRemov.addEventListener("click", () =>{
+                    tarefas.splice(index, 1);
+                    atualizarLista();
+                });
+
+                li.appendChild(spanTxt);
+                li.appendChild(spanRemov);
+                lista.append(li);
+            })
+        }
+
+        function adicionarTarefa(){
+            tarefa = input.value.trim();
+
+            if (tarefa === ""){
+                window.alert("Não pode ser vazio! Por favor, preencha o campo.");
+                return
+            };
+            
+            tarefas.push(tarefa);
+            console.log(`Tarefa ${tarefa} adicionada com sucesso!`);
+            console.log("--------------------")
+            tarefas.forEach((tarefa, index) => {
+                console.log(`${index}.${tarefa}`)
+            });
+
+            input.value = "";
+            atualizarLista();
+        }
+
+        botao.addEventListener('click', adicionarTarefa)
+    </script>
+
+</body>
+</html>
